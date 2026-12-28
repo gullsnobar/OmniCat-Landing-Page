@@ -4,8 +4,12 @@
 // `ratio` is the shape the photo is cropped to, and `focus` is the part to keep, as
 // a CSS object-position value. `small` holds the same two settings for phones.
 import type { ImageMetadata } from "astro";
-import hero from "../assets/photos/hero.jpg";
-import shelf from "../assets/photos/shelf.jpg";
+import botanicalFlatlay from "../assets/photos/botanical-flatlay.jpg";
+import bottleMarble from "../assets/photos/bottle-marble.jpg";
+import bottles from "../assets/photos/bottles.jpg";
+import creamJar from "../assets/photos/cream-jar.jpg";
+import serumBotanical from "../assets/photos/serum-botanical.jpg";
+import serumPlinth from "../assets/photos/serum-plinth.jpg";
 
 export interface ImageEntry {
   file: ImageMetadata;
@@ -18,26 +22,40 @@ export interface ImageEntry {
 const entry = (image: ImageEntry) => image;
 
 export const images = {
-  hero: entry({
-    file: hero,
-    alt: "A bright shop with pink, white and tan handbags on wall shelves, and folded knitwear and flowers on a table in front",
-    ratio: "16 / 9",
-    focus: "50% 100%",
-    small: { ratio: "4 / 3", focus: "19% 50%" },
+  heroMain: entry({
+    file: bottleMarble,
+    alt: "White dropper bottle with a gold collar on a marble slab in soft daylight",
+    ratio: "1640 / 1080",
+  }),
+  heroTop: entry({
+    file: serumPlinth,
+    alt: "Amber glass dropper bottle on a turned wooden stand, with palm leaf shadows behind it",
+    ratio: "3 / 2",
+    focus: "50% 51%",
+  }),
+  heroBottom: entry({
+    file: creamJar,
+    alt: "Open glass jar of pale scrub on warm stone, with its lid beside it",
+    ratio: "3 / 2",
+    focus: "50% 48%",
+  }),
+  catalog: entry({
+    file: serumBotanical,
+    alt: "Clear dropper bottle of golden oil on a round wooden board, with eucalyptus and white linen",
+    ratio: "56 / 66",
+    focus: "50% 70%",
+  }),
+  photoTools: entry({
+    file: botanicalFlatlay,
+    alt: "Skincare bottles and jars laid out among stones, moss and fern leaves, seen from above",
+    ratio: "3 / 2",
   }),
   bulk: entry({
-    file: shelf,
-    alt: "Rows of leather handbags in green, white, blue, tan and red on white shelves, with tan shoes on the shelf below",
-    ratio: "2 / 1",
-    focus: "50% 16%",
-    small: { ratio: "4 / 3", focus: "42% 50%" },
+    file: bottles,
+    alt: "Three white hair care bottles in a row on a table, beside a potted aloe plant",
+    ratio: "3 / 2",
   }),
 };
-
-// Catalog health shows text only while this is null. To add the cup photo, save it as
-// src/assets/photos/cup.jpg, import it above, and replace null with:
-//   { file: cup, alt: "...", ratio: "56 / 66" }
-export const catalogPhoto: ImageEntry | null = null;
 
 // The before and after slider in Photo tools is off while this is null.
 // To turn it on, add a real pair made with OmniCat:

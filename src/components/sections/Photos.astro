@@ -1,60 +1,52 @@
 ---
+import Photo from "../Photo.astro";
 import CompareSlider from "../CompareSlider.astro";
-import { comparePair } from "../../data/images";
+import { comparePair, images } from "../../data/images";
 import { costs, credits, hdNote } from "../../data/pricing";
 
 const tools = [
   { name: "Remove background", cost: credits(costs.removeBackground), about: "Make it transparent, white or colored." },
   { name: "New background", cost: credits(costs.newBackground), about: "Describe a scene and place your product in it." },
-  { name: "Enhance photo", cost: credits(costs.enhancePhoto), about: "Improve a product photo you already have." },
   { name: "Lifestyle shot with a model", cost: credits(costs.lifestyleShot), about: "Use one model photo and up to 3 product photos." },
+  { name: "Enhance photo", cost: credits(costs.enhancePhoto), about: "Improve a product photo you already have." },
+  { name: "Batch edit photos", cost: `${credits(costs.batchEdit)} per photo`, about: "Enhance, remove background or remove watermark on many photos." },
   { name: "Logo maker", cost: credits(costs.logoMaker), about: "Make a logo for your store." },
   { name: "Remove watermark", cost: credits(costs.removeWatermark), about: "Only for photos you have the right to edit." },
-  { name: "Batch edit photos", cost: `${credits(costs.batchEdit)} per photo`, about: "Enhance, remove background or remove watermark on many photos." },
 ];
+
+const sizes = "(max-width: 1320px) 94vw, 1240px";
 ---
 
 <section class="section" aria-labelledby="photos-title">
   <div class="container">
     <div class="head" data-reveal>
       <h2 id="photos-title">Edit the product photos you already have.</h2>
-      <p class="lead">Seven tools. {hdNote}</p>
+      <p class="lead">{comparePair ? "Drag the line to compare a photo before and after editing." : "Change the background, improve the photo or add a model."}</p>
     </div>
-    {comparePair && (
-      <div class="compare-space" data-reveal>
-        <p class="lead">Drag the line to compare a photo before and after editing.</p>
-        <CompareSlider {...comparePair} sizes="(max-width: 1320px) 94vw, 1240px" />
-      </div>
-    )}
-    <ul>
+    <div data-reveal>
+      {comparePair ? <CompareSlider {...comparePair} sizes={sizes} /> : <Photo image={images.photoTools} sizes={sizes} />}
+    </div>
+    <ul data-reveal>
       {tools.map(({ name, cost, about }) => (
-        <li data-reveal>
-          <h3>{name}</h3>
-          <div>
-            <p>{about}</p>
-            <p class="muted small">{cost}</p>
-          </div>
+        <li>
+          <div class="row"><h3>{name}</h3><span class="muted small">{cost}</span></div>
+          <p class="muted">{about}</p>
         </li>
       ))}
+      <li class="note"><p>{hdNote} You see the cost before every job.</p></li>
     </ul>
   </div>
 </section>
 
 <style>
-  .section { --bg: var(--grey); --line: #cfcfcf; }
+  .section { padding-top: 0; }
+  .head { margin-bottom: clamp(2rem, 4vw, 3rem); }
   h2 { max-width: 13em; }
   .lead { margin-top: 1.25rem; }
-  .compare-space { margin-top: clamp(2rem, 4vw, 3rem); }
-  .compare-space .lead { margin-block: 0 1rem; }
-  ul { margin-top: clamp(2.5rem, 5vw, 4rem); border-bottom: 1px solid var(--line); }
-  li {
-    display: grid;
-    grid-template-columns: 7fr 5fr;
-    align-items: center;
-    gap: 0.5rem clamp(2rem, 7vw, 6rem);
-    padding-block: clamp(1.25rem, 2.2vw, 1.75rem);
-    border-top: 1px solid var(--line);
-  }
-  h3 { font-size: clamp(1.625rem, 1.2rem + 1.9vw, 2.75rem); line-height: 1.15; letter-spacing: -0.03em; }
-  @media (max-width: 45rem) { li { grid-template-columns: 1fr; } }
+  ul { display: grid; grid-template-columns: 7fr 5fr; column-gap: clamp(2rem, 7vw, 6rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
+  li { padding-block: 1.5rem; border-top: 1px solid var(--line); transition: border-color 180ms ease-out; }
+  li:not(.note):hover { border-color: var(--text); }
+  .row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
+  .row + p { margin-top: 0.25rem; }
+  @media (max-width: 55rem) { ul { grid-template-columns: 1fr; } }
 </style>
