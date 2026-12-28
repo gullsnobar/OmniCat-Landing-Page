@@ -1,0 +1,13 @@
+---
+const facts = ["11 Studio tools", "Works inside your Shopify admin", "Billed through Shopify", "Cost shown before every job"];
+---
+
+<section class="container" aria-label="OmniCat at a glance">
+  <ul>{facts.map((fact) => <li>{fact}</li>)}</ul>
+</section>
+
+<style>
+  ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; padding-block: 1.5rem; border-block: 1px solid var(--line); }
+  @media (max-width: 64rem) { ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; } }
+  li { line-height: 1.4; }
+</style>

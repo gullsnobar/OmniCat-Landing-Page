@@ -1,0 +1,86 @@
+---
+import { costTable, finePrint, hdNote, number, packNote, packs, planExample, plans } from "../../data/pricing";
+import { links } from "../../data/site";
+---
+
+<section class="section" id="pricing" aria-labelledby="pricing-title">
+  <div class="container">
+    <div data-reveal>
+      <h2 id="pricing-title">Start with a free week. Then pick a plan.</h2>
+      <p class="lead">Every tool costs a set number of credits. You see the cost before every job.</p>
+    </div>
+
+    <div class="plans" data-reveal>
+      {plans.map((plan, index) => (
+        <article>
+          <div class="name"><h3>{plan.name}</h3>{plan.recommended && <span class="small">Recommended</span>}</div>
+          <p class="price">{plan.price}</p>
+          <p><strong>{number(plan.credits)} credits</strong> {plan.creditsNote}</p>
+          <ul class="muted">
+            <li>{planExample(plan.credits)}</li>
+            <li>All Studio tools</li>
+            <li>{plan.bulk}</li>
+          </ul>
+          <a class:list={["button", { quiet: index > 0 }]} href={links.signup}>{plan.action}</a>
+        </article>
+      ))}
+    </div>
+
+    <div class="tables">
+      <div data-reveal>
+        <table>
+          <caption><h3>One-time packs</h3></caption>
+          <thead><tr><th scope="col">Pack</th><th scope="col" class="num">Credits</th><th scope="col" class="num">Price</th></tr></thead>
+          <tbody>
+            {packs.map((pack) => <tr><th scope="row">{pack.name}</th><td class="num">{number(pack.credits)}</td><td class="num">{pack.price}</td></tr>)}
+          </tbody>
+        </table>
+        <p class="note muted small">{packNote}</p>
+      </div>
+      <div data-reveal>
+        <table>
+          <caption><h3>What each tool costs</h3></caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col" class="num">Credits</th></tr></thead>
+          <tbody>
+            {costTable.map((row) => <tr><th scope="row">{row.tool}{row.unit && <span class="muted">, {row.unit}</span>}</th><td class="num">{row.cost}</td></tr>)}
+          </tbody>
+        </table>
+        <p class="note muted small">{hdNote}</p>
+      </div>
+    </div>
+
+    <div class="fine" data-reveal>
+      <h3>Good to know</h3>
+      <ul class="muted small">{finePrint.map((line) => <li>{line}</li>)}</ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section { padding-top: 0; }
+  h2 { max-width: 13em; }
+  .lead { margin-top: 1.25rem; }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(2.5rem, 5vw, 4rem); border-block: 1px solid var(--line); }
+  article { display: flex; flex-direction: column; padding: 2rem; transition: background-color 180ms ease-out; }
+  article:hover { background: #f8f8f8; }
+  article + article { border-left: 1px solid var(--line); }
+  .name { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .price { margin-block: 0.75rem 1.5rem; font-size: clamp(2rem, 1.2rem + 1.6vw, 2.5rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; }
+  strong { font-weight: 600; }
+  article ul { flex: 1; margin-block: 1rem 2rem; }
+  article li + li { margin-top: 0.375rem; }
+  .button { align-self: flex-start; }
+  .tables { display: grid; grid-template-columns: 5fr 7fr; align-items: start; gap: 3.5rem clamp(2rem, 7vw, 6rem); margin-top: clamp(3.5rem, 7vw, 6rem); }
+  caption { padding-bottom: 1rem; }
+  .note { margin-top: 1rem; }
+  .fine { margin-top: clamp(3.5rem, 6vw, 5rem); }
+  .fine ul { columns: 2; column-gap: clamp(2rem, 7vw, 6rem); margin-top: 1rem; }
+  .fine li { padding-bottom: 0.75rem; break-inside: avoid; }
+  @media (max-width: 55rem) {
+    .plans, .tables { grid-template-columns: 1fr; }
+    article { padding-inline: 0; }
+    article:hover { background: none; }
+    article + article { border-top: 1px solid var(--line); border-left: 0; }
+    .fine ul { columns: 1; }
+  }
+</style>

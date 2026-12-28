@@ -1,0 +1,60 @@
+---
+import CompareSlider from "../CompareSlider.astro";
+import { comparePair } from "../../data/images";
+import { costs, credits, hdNote } from "../../data/pricing";
+
+const tools = [
+  { name: "Remove background", cost: credits(costs.removeBackground), about: "Make it transparent, white or colored." },
+  { name: "New background", cost: credits(costs.newBackground), about: "Describe a scene and place your product in it." },
+  { name: "Enhance photo", cost: credits(costs.enhancePhoto), about: "Improve a product photo you already have." },
+  { name: "Lifestyle shot with a model", cost: credits(costs.lifestyleShot), about: "Use one model photo and up to 3 product photos." },
+  { name: "Logo maker", cost: credits(costs.logoMaker), about: "Make a logo for your store." },
+  { name: "Remove watermark", cost: credits(costs.removeWatermark), about: "Only for photos you have the right to edit." },
+  { name: "Batch edit photos", cost: `${credits(costs.batchEdit)} per photo`, about: "Enhance, remove background or remove watermark on many photos." },
+];
+---
+
+<section class="section" aria-labelledby="photos-title">
+  <div class="container">
+    <div class="head" data-reveal>
+      <h2 id="photos-title">Edit the product photos you already have.</h2>
+      <p class="lead">Seven tools. {hdNote}</p>
+    </div>
+    {comparePair && (
+      <div class="compare-space" data-reveal>
+        <p class="lead">Drag the line to compare a photo before and after editing.</p>
+        <CompareSlider {...comparePair} sizes="(max-width: 1320px) 94vw, 1240px" />
+      </div>
+    )}
+    <ul>
+      {tools.map(({ name, cost, about }) => (
+        <li data-reveal>
+          <h3>{name}</h3>
+          <div>
+            <p>{about}</p>
+            <p class="muted small">{cost}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .section { --bg: var(--grey); --line: #cfcfcf; }
+  h2 { max-width: 13em; }
+  .lead { margin-top: 1.25rem; }
+  .compare-space { margin-top: clamp(2rem, 4vw, 3rem); }
+  .compare-space .lead { margin-block: 0 1rem; }
+  ul { margin-top: clamp(2.5rem, 5vw, 4rem); border-bottom: 1px solid var(--line); }
+  li {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    align-items: center;
+    gap: 0.5rem clamp(2rem, 7vw, 6rem);
+    padding-block: clamp(1.25rem, 2.2vw, 1.75rem);
+    border-top: 1px solid var(--line);
+  }
+  h3 { font-size: clamp(1.625rem, 1.2rem + 1.9vw, 2.75rem); line-height: 1.15; letter-spacing: -0.03em; }
+  @media (max-width: 45rem) { li { grid-template-columns: 1fr; } }
+</style>

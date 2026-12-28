@@ -1,0 +1,45 @@
+---
+import { costs, credits } from "../../data/pricing";
+
+// Add a real result as `example` to show it under a tool. Nothing shows without one.
+const tools: { name: string; cost: number; about: string; options?: string; example?: string }[] = [
+  { name: "Product descriptions", cost: costs.description, about: "Turn product details into a description you can edit." },
+  { name: "Ad copy", cost: costs.adCopy, about: "Write ads for the places you advertise.", options: "Facebook, Instagram, Google, TikTok, Pinterest" },
+  { name: "Blog posts", cost: costs.blogPost, about: "Write a post in one of six languages.", options: "English, Spanish, French, German, Portuguese, Italian" },
+  { name: "Make text sound natural", cost: costs.naturalText, about: "Rewrite stiff text in the tone you pick.", options: "Natural, Professional, Friendly, Casual, Concise" },
+];
+---
+
+<section class="section" aria-labelledby="writing-title">
+  <div class="container">
+    <h2 id="writing-title" data-reveal>Write for your store, ads and blog.</h2>
+    <ul>
+      {tools.map((tool) => (
+        <li data-reveal>
+          <h3>{tool.name}</h3>
+          <div>
+            <p>{tool.about}</p>
+            {tool.options && <p class="muted">{tool.options}</p>}
+          </div>
+          <p class="cost muted small">{credits(tool.cost)}</p>
+          {tool.example && <blockquote>{tool.example}</blockquote>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .section { padding-top: 0; }
+  h2 { max-width: 14em; }
+  ul { margin-top: clamp(2.5rem, 5vw, 4rem); border-bottom: 1px solid var(--line); }
+  li { display: grid; grid-template-columns: 5fr 7fr 5rem; align-items: baseline; gap: 1rem clamp(1.5rem, 4vw, 3.5rem); padding-block: 1.75rem; border-top: 1px solid var(--line); }
+  .cost { text-align: right; }
+  blockquote { grid-column: 2 / -1; padding: 1rem 1.25rem; border-radius: var(--radius); background: var(--grey); }
+  @media (max-width: 45rem) {
+    li { grid-template-columns: 1fr auto; gap: 0.5rem 1rem; padding-block: 1.5rem; }
+    li > div, blockquote { grid-column: 1 / -1; }
+    li > div { order: 1; }
+    blockquote { order: 2; }
+  }
+</style>

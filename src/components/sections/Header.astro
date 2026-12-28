@@ -1,0 +1,84 @@
+---
+import { links, nav, site } from "../../data/site";
+---
+
+<div class="top" data-top aria-hidden="true"></div>
+<header data-header>
+  <div class="container bar">
+    <a class="wordmark" href="/">{site.name}</a>
+    <nav class="wide" aria-label="Main">
+      {nav.map(({ label, href }) => <a href={href}>{label}</a>)}
+    </nav>
+    <div class="right">
+      <a class="login" href={links.login}>Log in</a>
+      <a class="button compact" href={links.signup}>Start free</a>
+      <details data-menu>
+        <summary>Menu</summary>
+        <nav class="panel" aria-label="Mobile">
+          <div class="container">
+            {nav.map(({ label, href }) => <a href={href}>{label}</a>)}
+            <a href={links.login}>Log in</a>
+          </div>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .top { position: absolute; top: 0; width: 1px; height: 12px; }
+  header {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--white);
+  }
+  header[data-ready] { transition: background-color 200ms ease-out, border-color 200ms ease-out; }
+  header[data-at-top]:not(:has(details[open])) { border-color: transparent; background: transparent; }
+  .bar { display: flex; align-items: center; min-height: 4.5rem; gap: 2.5rem; }
+  .wordmark { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.03em; text-decoration: none; }
+  nav a, .login { font-size: 1rem; text-decoration: none; }
+  nav a:hover, .login:hover, summary:hover { text-decoration: underline; text-underline-offset: 0.35em; }
+  .wide { display: flex; gap: 2rem; }
+  .right { display: flex; align-items: center; gap: 1.5rem; margin-left: auto; }
+  .compact { min-height: 2.75rem; padding: 0.5rem 1.125rem; font-size: 1rem; }
+  details { display: none; }
+  summary { padding: 0.625rem 0; font-size: 1rem; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .panel { position: absolute; top: 100%; right: 0; left: 0; border-bottom: 1px solid var(--line); background: var(--white); }
+  .panel a { display: block; padding-block: 0.875rem; border-top: 1px solid var(--line); font-size: 1.125rem; }
+
+  @media (max-width: 55rem) {
+    .wide, .login { display: none; }
+    details { display: block; }
+    .right { gap: 1.25rem; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const top = document.querySelector("[data-top]");
+  const menu = document.querySelector<HTMLDetailsElement>("[data-menu]");
+
+  if (header && top) {
+    // Set the first state at once, then allow the fade, so nothing flickers on load.
+    header.toggleAttribute("data-at-top", window.scrollY < 12);
+    requestAnimationFrame(() => requestAnimationFrame(() => header.setAttribute("data-ready", "")));
+    new IntersectionObserver(([entry]) => header.toggleAttribute("data-at-top", entry.isIntersecting)).observe(top);
+  }
+
+  if (menu) {
+    menu.addEventListener("click", (event) => {
+      if ((event.target as Element).closest("a")) menu.open = false;
+    });
+    document.addEventListener("click", (event) => {
+      if (!menu.contains(event.target as Node)) menu.open = false;
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !menu.open) return;
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+    });
+  }
+</script>

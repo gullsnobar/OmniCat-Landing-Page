@@ -1,0 +1,47 @@
+---
+import Photo from "../Photo.astro";
+import { catalogPhoto } from "../../data/images";
+import { costs, credits } from "../../data/pricing";
+
+const tools = [
+  { name: "Description", cost: credits(costs.description) },
+  { name: "SEO title and description", cost: credits(costs.seo) },
+  { name: "Image alt text", cost: `${credits(costs.altText)} per image` },
+  { name: "AI review", cost: credits(costs.aiReview) },
+  { name: "Blog post from the product", cost: credits(costs.blogPost) },
+];
+---
+
+<section class="section" id="tools" aria-labelledby="catalog-title">
+  <div class:list={["container", "split", { pictured: catalogPhoto }]}>
+    {catalogPhoto && <div class="picture" data-reveal><Photo image={catalogPhoto} sizes="(max-width: 45rem) 92vw, (max-width: 1320px) 48vw, 560px" /></div>}
+    <div data-reveal>
+      <h2 id="catalog-title">See which products need work.</h2>
+      <p class="lead">Catalog health finds products with missing descriptions, photos or search details. You improve them one at a time.</p>
+    </div>
+    <div class="tools" data-reveal>
+      <h3>On each product</h3>
+      <ul>
+        {tools.map(({ name, cost }) => <li><span>{name}</span><span class="muted small">{cost}</span></li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .split { display: grid; grid-template-columns: 7fr 5fr; gap: 2.5rem clamp(2rem, 7vw, 6rem); }
+  .pictured { grid-template-columns: 560fr 580fr; grid-template-rows: 1fr auto auto 1fr; }
+  .pictured .picture { grid-row: 1 / -1; align-self: center; }
+  .pictured > :not(.picture) { grid-column: 2; }
+  .pictured > .tools { grid-row: 3; }
+  .pictured > :nth-child(2) { grid-row: 2; }
+  h2 { max-width: 10em; }
+  .lead { max-width: 32rem; margin-top: 1.5rem; }
+  h3 { margin-bottom: 0.75rem; }
+  li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 0.875rem; border-top: 1px solid var(--line); }
+  li:last-child { border-bottom: 1px solid var(--line); }
+  li .small { flex: none; }
+  @media (max-width: 45rem) {
+    .split { display: flex; flex-direction: column; }
+  }
+</style>

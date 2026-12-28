@@ -1,0 +1,107 @@
+---
+import Photo from "./Photo.astro";
+import type { ImageEntry } from "../data/images";
+
+interface Props {
+  before: ImageEntry;
+  after: ImageEntry;
+  sizes: string;
+}
+
+const { before, after, sizes } = Astro.props;
+---
+
+<div class="compare" data-compare>
+  <div class="before"><Photo image={before} sizes={sizes} /></div>
+  <div class="after"><Photo image={after} sizes={sizes} /></div>
+  <span class="tag left">Before</span>
+  <span class="tag right">After</span>
+  <span class="line" aria-hidden="true"></span>
+  {/* The script turns this on. Without JavaScript the photo stays split in half. */}
+  <input type="range" min="0" max="100" value="50" step="1" disabled aria-label="Show more of the photo before or after editing" aria-valuetext="50 percent before" />
+</div>
+
+<style>
+  .compare {
+    --split: 50%;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .compare[data-ready] { cursor: ew-resize; }
+  .compare:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 4px; }
+  .after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--split)); }
+  .compare :global(img) { pointer-events: none; }
+  .tag {
+    position: absolute;
+    top: clamp(0.75rem, 2vw, 1.25rem);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius);
+    background: var(--white);
+    font-size: var(--small);
+    pointer-events: none;
+  }
+  .left { left: clamp(0.75rem, 2vw, 1.25rem); }
+  .right { right: clamp(0.75rem, 2vw, 1.25rem); }
+  .line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--split);
+    width: 2px;
+    background: var(--white);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .line::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    background: var(--white);
+    transform: translate(-50%, -50%);
+  }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+
+  /* A taller crop on phones, so the photo stays large enough to compare. */
+  @media (max-width: 45rem) {
+    .compare :global(.photo) { aspect-ratio: 1; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-compare]").forEach((box) => {
+    const range = box.querySelector("input");
+    if (!range) return;
+
+    const update = () => {
+      box.style.setProperty("--split", `${range.value}%`);
+      range.setAttribute("aria-valuetext", `${range.value} percent before`);
+    };
+    const follow = (event: PointerEvent) => {
+      const { left, width } = box.getBoundingClientRect();
+      range.value = String(((event.clientX - left) / width) * 100);
+      update();
+    };
+
+    range.disabled = false;
+    box.dataset.ready = "";
+    range.addEventListener("input", update);
+    box.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0) return;
+      box.setPointerCapture(event.pointerId);
+      follow(event);
+    });
+    box.addEventListener("pointermove", (event) => {
+      if (box.hasPointerCapture(event.pointerId)) follow(event);
+    });
+    update();
+  });
+</script>

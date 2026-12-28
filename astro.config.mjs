@@ -1,15 +1,19 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from "astro/config";
 
-import tailwindcss from '@tailwindcss/vite';
-
-import react from '@astrojs/react';
-
-// https://astro.build/config
+// The live address is set in src/data/site.ts, not here.
 export default defineConfig({
-  vite: {
-    plugins: [tailwindcss()]
-  },
-
-  integrations: [react()]
+  output: "static",
+  build: { inlineStylesheets: "always" },
+  fonts: [
+    {
+      provider: fontProviders.fontsource(),
+      name: "Hanken Grotesk",
+      cssVariable: "--font-hanken",
+      weights: ["400 600"],
+      styles: ["normal"],
+      subsets: ["latin"],
+      fallbacks: ["system-ui", "sans-serif"],
+    },
+  ],
 });

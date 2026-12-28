@@ -1,0 +1,25 @@
+---
+const facts = [
+  "Payment is handled by Shopify. OmniCat never sees your card details.",
+  "Credits for a failed generation go back automatically.",
+  "Uploaded images are deleted after 30 days. Store data is erased about 48 hours after you uninstall.",
+  "Your Shopify access token is encrypted.",
+  "Text and images are processed by OpenAI.",
+  "OmniCat does not store your customers' personal data.",
+];
+---
+
+<section class="section" aria-labelledby="data-title">
+  <div class="container split">
+    <h2 id="data-title" data-reveal>Your data</h2>
+    <ul data-reveal>{facts.map((fact) => <li>{fact}</li>)}</ul>
+  </div>
+</section>
+
+<style>
+  .section { --bg: var(--grey); --line: #cfcfcf; }
+  .split { display: grid; grid-template-columns: 5fr 7fr; gap: 2rem clamp(2rem, 7vw, 6rem); }
+  li { padding-block: 1.125rem; border-top: 1px solid var(--line); }
+  li:last-child { border-bottom: 1px solid var(--line); }
+  @media (max-width: 55rem) { .split { grid-template-columns: 1fr; } }
+</style>

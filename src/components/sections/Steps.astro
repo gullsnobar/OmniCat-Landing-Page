@@ -1,0 +1,29 @@
+---
+const steps = ["Connect your store or sign up.", "Pick a product or tool.", "Review, then publish."];
+---
+
+<section class="section" id="how-it-works" aria-labelledby="steps-title">
+  <div class="container">
+    <h2 id="steps-title" data-reveal>How it works</h2>
+    <ol>
+      {steps.map((step, index) => <li data-reveal><span class="n" aria-hidden="true">{index + 1}</span><span>{step}</span></li>)}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .section { padding-top: 0; }
+  ol { margin-top: clamp(2rem, 4vw, 3.5rem); border-bottom: 1px solid var(--line); }
+  li {
+    display: grid;
+    grid-template-columns: clamp(2.5rem, 17vw, 13rem) 1fr;
+    align-items: baseline;
+    padding-block: clamp(1.25rem, 3vw, 2.25rem);
+    border-top: 1px solid var(--line);
+    font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+</style>
