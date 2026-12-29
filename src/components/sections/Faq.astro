@@ -2,15 +2,15 @@
 import { faq } from "../../data/faq";
 ---
 
-<section class="section" id="faq" aria-labelledby="faq-title">
+<section class="section tinted" id="faq" aria-labelledby="faq-title">
   <div class="container split">
-    <h2 id="faq-title" data-reveal>Questions</h2>
-    <div class="list" data-reveal>
+    <h2 id="faq-title">Frequently asked questions</h2>
+    <div>
       {faq.map(({ question, answer }) => (
         <details>
           <summary>
-            <span class="q">{question}</span>
-            <span class="state muted small"><span class="show">Show</span><span class="hide">Hide</span></span>
+            {question}
+            <span class="state" aria-hidden="true"><span>Show</span><span>Hide</span></span>
           </summary>
           <p class="muted">{answer}</p>
         </details>
@@ -20,15 +20,9 @@ import { faq } from "../../data/faq";
 </section>
 
 <style>
-  .split { display: grid; grid-template-columns: 4fr 8fr; align-items: start; gap: 2rem clamp(2rem, 7vw, 6rem); }
-  details { border-top: 1px solid var(--line); }
-  details:last-child { border-bottom: 1px solid var(--line); }
-  summary { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding-block: 1.25rem; cursor: pointer; list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  .q { font-weight: 600; }
-  .state { flex: none; }
-  summary:hover .state { color: var(--text); text-decoration: underline; text-underline-offset: 0.3em; }
-  details[open] .show, details:not([open]) .hide { display: none; }
-  details p { max-width: 42rem; padding-bottom: 1.5rem; }
-  @media (max-width: 55rem) { .split { grid-template-columns: 1fr; } }
+  .split { grid-template-columns: 4fr 7fr; align-items: start; }
+  details p { max-width: 40rem; padding: 0 1rem 1.25rem 0; }
+  @media (max-width: 55rem) {
+    .split { grid-template-columns: 1fr; }
+  }
 </style>

@@ -5,32 +5,24 @@ import { bulkLimits, number } from "../../data/pricing";
 ---
 
 <section class="section dark" aria-labelledby="bulk-title">
-  <div class="container">
-    <div class="split" data-reveal>
-      <div>
-        <p class="plan">Pro and Business</p>
-        <h2 id="bulk-title">Bulk optimize many products in one run.</h2>
-        <p class="limits">Up to {number(bulkLimits.pro)} products a run on Pro, and up to {number(bulkLimits.business)} on Business.</p>
-      </div>
-      <Photo image={images.bulk} sizes="(max-width: 45rem) 92vw, (max-width: 1320px) 40vw, 480px" />
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Bulk optimize</p>
+      <h2 id="bulk-title">Draft descriptions for hundreds of products at once.</h2>
+      <p class="lead">Check the total credit cost before you start. OmniCat saves each description as a draft for you to review.</p>
+      <dl>
+        <div><dt>Pro</dt><dd>Up to {number(bulkLimits.pro)} products per run</dd></div>
+        <div><dt>Business</dt><dd>Up to {number(bulkLimits.business)} products per run</dd></div>
+      </dl>
     </div>
-    <ul data-reveal>
-      <li>It writes descriptions for many products. You see the product count and exact credit total first.</li>
-      <li>Results are saved as drafts, ready for you to review.</li>
-      <li>If you cancel, products not written yet cost nothing.</li>
-    </ul>
+    <Photo image={images.bulk} sizes="(max-width: 45rem) 90vw, (max-width: 1368px) 42vw, 576px" />
   </div>
 </section>
 
 <style>
-  .split { display: grid; grid-template-columns: 7fr 5fr; align-items: center; gap: 2.5rem clamp(2rem, 7vw, 6rem); }
-  .plan { margin-bottom: 1rem; color: var(--muted); }
-  .limits { max-width: 28rem; margin-top: 1.5rem; color: var(--muted); }
-  ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(1.5rem, 4vw, 3.5rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-  li { padding-top: 1.25rem; border-top: 1px solid var(--line); }
-  @media (max-width: 45rem) {
-    .split, ul { grid-template-columns: 1fr; }
-    li { padding-block: 1.125rem; }
-    li:last-child { padding-bottom: 0; }
-  }
+  dl { margin-top: 1.75rem; }
+  dl div { display: flex; align-items: baseline; gap: 1rem; justify-content: space-between; border-top: 1px solid var(--line); padding-block: 0.875rem; }
+  dl div:last-child { padding-bottom: 0; }
+  dt { color: var(--accent); font-weight: 600; }
+  dd { font-size: 1rem; text-align: right; }
 </style>

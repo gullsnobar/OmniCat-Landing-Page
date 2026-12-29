@@ -1,20 +1,20 @@
 ---
 import { credits, freeWeek } from "../../data/pricing";
-import { links } from "../../data/site";
+import { links, signupLabel } from "../../data/site";
 ---
 
 <section class="section dark" aria-labelledby="final-title">
-  <div class="container" data-reveal>
-    <h2 id="final-title">Start your free week.</h2>
-    <p class="muted">{credits(freeWeek.credits)}, no card.</p>
-    <div class="actions">
-      <a class="button" href={links.signup}>Start free</a>
-      <a class="button quiet" href={links.login}>Log in</a>
-    </div>
+  <div class="container">
+    <h2 id="final-title">Try OmniCat on your next product.</h2>
+    <p>Get {credits(freeWeek.credits)} for {freeWeek.days} days. Start with a description or a photo edit.</p>
+    <a class="button" href={links.signup}>{signupLabel}</a>
+    <p class="small">No card or Shopify store needed to start.</p>
   </div>
 </section>
 
 <style>
-  h2 { font-size: var(--h1); }
-  p { margin-block: 1.25rem 2.25rem; }
+  .section { --bg: var(--green); text-align: center; }
+  h2 { font-size: clamp(2.375rem, 4.5vw, 4rem); }
+  h2 + p { margin: 1.25rem auto 2rem; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); text-wrap: balance; }
+  .small { margin-top: 1rem; color: #e2f0e9; }
 </style>

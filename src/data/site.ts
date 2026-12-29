@@ -12,9 +12,9 @@ const appUrl = (import.meta.env.PUBLIC_OMNICAT_APP_URL || defaultAppUrl).replace
 export const site = {
   name: "OmniCat",
   url: siteUrl,
-  title: "OmniCat: product copy and photos for Shopify stores",
+  title: "OmniCat | AI product descriptions and photo editing for Shopify",
   description:
-    "OmniCat writes product descriptions, ads and blog posts, and edits product photos for Shopify stores. You approve everything before it goes live.",
+    "Write product descriptions, ads and blog posts and edit photos with AI in Shopify. Review each change before publishing. Try OmniCat free for 7 days without a card.",
   shareImage: "/share.png", // TODO: replace public/share.png with the real 1200 by 630 image.
 };
 
@@ -27,9 +27,11 @@ export const links = {
   terms: "https://todo-terms.example", // TODO: Terms page
 };
 
+export const signupLabel = "Start your free week";
+
 export const nav = [
-  { label: "Tools", href: "#tools" },
   { label: "How it works", href: "#how-it-works" },
+  { label: "Tools", href: "#tools" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
 ];

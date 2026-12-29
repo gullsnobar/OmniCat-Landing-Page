@@ -1,9 +1,8 @@
 ---
-import { links, nav, site } from "../../data/site";
+import { links, nav, signupLabel, site } from "../../data/site";
 ---
 
-<div class="top" data-top aria-hidden="true"></div>
-<header data-header>
+<header>
   <div class="container bar">
     <a class="wordmark" href="/">{site.name}</a>
     <nav class="wide" aria-label="Main">
@@ -11,9 +10,9 @@ import { links, nav, site } from "../../data/site";
     </nav>
     <div class="right">
       <a class="login" href={links.login}>Log in</a>
-      <a class="button compact" href={links.signup}>Start free</a>
+      <a class="button" href={links.signup}>{signupLabel}</a>
       <details data-menu>
-        <summary>Menu</summary>
+        <summary><span>Menu</span><span>Close</span></summary>
         <nav class="panel" aria-label="Mobile">
           <div class="container">
             {nav.map(({ label, href }) => <a href={href}>{label}</a>)}
@@ -26,7 +25,6 @@ import { links, nav, site } from "../../data/site";
 </header>
 
 <style>
-  .top { position: absolute; top: 0; width: 1px; height: 12px; }
   header {
     position: sticky;
     z-index: 10;
@@ -34,51 +32,62 @@ import { links, nav, site } from "../../data/site";
     border-bottom: 1px solid var(--line);
     background: var(--white);
   }
-  header[data-ready] { transition: background-color 200ms ease-out, border-color 200ms ease-out; }
-  header[data-at-top]:not(:has(details[open])) { border-color: transparent; background: transparent; }
-  .bar { display: flex; align-items: center; min-height: 4.5rem; gap: 2.5rem; }
-  .wordmark { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.03em; text-decoration: none; }
-  nav a, .login { font-size: 1rem; text-decoration: none; }
-  nav a:hover, .login:hover, summary:hover { text-decoration: underline; text-underline-offset: 0.35em; }
-  .wide { display: flex; gap: 2rem; }
-  .right { display: flex; align-items: center; gap: 1.5rem; margin-left: auto; }
-  .compact { min-height: 2.75rem; padding: 0.5rem 1.125rem; font-size: 1rem; }
-  details { display: none; }
-  summary { padding: 0.625rem 0; font-size: 1rem; cursor: pointer; list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  .panel { position: absolute; top: 100%; right: 0; left: 0; border-bottom: 1px solid var(--line); background: var(--white); }
-  .panel a { display: block; padding-block: 0.875rem; border-top: 1px solid var(--line); font-size: 1.125rem; }
+  .bar, .right, .wide { display: flex; align-items: center; }
+  .bar { min-height: var(--header); gap: clamp(2rem, 6vw, 5.5rem); }
+  .wide { gap: clamp(1.5rem, 3vw, 2.5rem); }
+  .right { gap: 1.5rem; margin-left: auto; }
+  nav a, .login, summary { padding-block: 0.75rem; font-size: 1rem; font-weight: 500; text-decoration: none; }
+  nav a:hover, .login:hover, summary:hover { text-decoration: underline; }
+  .button { min-height: 2.75rem; padding: 0.625rem 1.25rem; font-size: 1rem; }
+  summary { min-width: 2.75rem; text-align: right; }
+  details, details[open] summary span:first-child, details:not([open]) summary span:last-child { display: none; }
+  .panel {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    max-height: calc(100dvh - var(--header));
+    overflow: auto;
+    border-block: 1px solid var(--line);
+    background: var(--white);
+    box-shadow: 0 12px 20px #1c1c1c0d;
+  }
+  .panel .container { padding-block: 0.5rem; }
+  .panel a { display: block; }
+  .panel a + a { border-top: 1px solid var(--line); }
 
   @media (max-width: 55rem) {
     .wide, .login { display: none; }
     details { display: block; }
-    .right { gap: 1.25rem; }
+    .bar, .right { gap: 1rem; }
+  }
+  @media (max-width: 30rem) {
+    .bar { width: calc(100% - 2rem); }
+    .bar, .right { gap: 0.75rem; }
+    .button { padding-inline: 0.875rem; font-size: var(--small); }
+  }
+  @media (max-width: 22rem) {
+    .bar, .right { gap: 0.5rem; }
+    .button { padding-inline: 0.5rem; font-size: 0.875rem; }
+    .wordmark { font-size: 1.25rem; }
   }
 </style>
 
 <script>
-  const header = document.querySelector<HTMLElement>("[data-header]");
-  const top = document.querySelector("[data-top]");
   const menu = document.querySelector<HTMLDetailsElement>("[data-menu]");
-
-  if (header && top) {
-    // Set the first state at once, then allow the fade, so nothing flickers on load.
-    header.toggleAttribute("data-at-top", window.scrollY < 12);
-    requestAnimationFrame(() => requestAnimationFrame(() => header.setAttribute("data-ready", "")));
-    new IntersectionObserver(([entry]) => header.toggleAttribute("data-at-top", entry.isIntersecting)).observe(top);
-  }
-
   if (menu) {
     menu.addEventListener("click", (event) => {
       if ((event.target as Element).closest("a")) menu.open = false;
     });
-    document.addEventListener("click", (event) => {
+    const closeOutside = (event: Event) => {
       if (!menu.contains(event.target as Node)) menu.open = false;
-    });
+    };
+    document.addEventListener("click", closeOutside);
+    document.addEventListener("focusin", closeOutside);
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape" || !menu.open) return;
       menu.open = false;
       menu.querySelector("summary")?.focus();
     });
+    matchMedia("(max-width: 55rem)").addEventListener("change", () => { menu.open = false; });
   }
 </script>

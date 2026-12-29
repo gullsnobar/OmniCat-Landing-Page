@@ -33,28 +33,5 @@ const shareImage = new URL(site.shareImage, site.url).href;
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <slot />
-    <script>
-      const blocks = document.querySelectorAll<HTMLElement>("[data-reveal]");
-      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      if (!still && "IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            for (const { isIntersecting, boundingClientRect, target } of entries) {
-              // Blocks already scrolled past are shown too, so nothing is left hidden above.
-              if (!isIntersecting && boundingClientRect.top > 0) continue;
-              target.classList.remove("waiting");
-              observer.unobserve(target);
-            }
-          },
-          { rootMargin: "0px 0px -40px" },
-        );
-        blocks.forEach((block) => {
-          if (block.getBoundingClientRect().top <= window.innerHeight) return;
-          block.classList.add("waiting");
-          observer.observe(block);
-        });
-      }
-    </script>
   </body>
 </html>

@@ -2,48 +2,65 @@
 import Photo from "../Photo.astro";
 import { images } from "../../data/images";
 import { credits, freeWeek } from "../../data/pricing";
-import { links } from "../../data/site";
+import { links, signupLabel } from "../../data/site";
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="container">
-    <h1 id="hero-title"><span>Copy that sells.</span> <span>Photos that shine.</span></h1>
-    <div class="intro">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">AI for Shopify stores</p>
+      <h1 id="hero-title">Write product descriptions. <span>Edit photos.</span></h1>
       <p class="lead">
-        OmniCat writes your product descriptions, ads and blog posts, and edits your product photos. You approve everything before it reaches your store.
+        Use OmniCat to turn product details into listings and ads, or remove busy photo backgrounds without leaving Shopify.
       </p>
       <div class="actions">
-        <a class="button" href={links.signup}>Start your free week</a>
-        <a class="button quiet" href="#pricing">See pricing</a>
+        <a class="button" href={links.signup}>{signupLabel}</a>
+        <a class="pricing" href="#pricing">See pricing</a>
       </div>
+      <p class="trial muted small">{credits(freeWeek.credits)} for {freeWeek.days} days. No credit card needed.</p>
     </div>
-    <ul class="trust small">
-      <li>{credits(freeWeek.credits).replace("credits", "free credits")} for your first week.</li>
-      <li>No card needed.</li>
-      <li>Nothing goes live without your approval.</li>
-    </ul>
     <div class="visual">
-      <Photo image={images.heroMain} sizes="(max-width: 45rem) 92vw, (max-width: 1320px) 62vw, 820px" priority />
+      <Photo image={images.heroMain} sizes="(max-width: 45rem) 102vw, (max-width: 55rem) 64vw, (max-width: 1368px) 52vw, 708px" priority />
       <div class="pair">
-        <Photo image={images.heroTop} sizes="(max-width: 45rem) 46vw, (max-width: 1320px) 30vw, 396px" />
-        <Photo image={images.heroBottom} sizes="(max-width: 45rem) 46vw, (max-width: 1320px) 30vw, 396px" />
+        <Photo image={images.heroTop} sizes="(max-width: 45rem) 34vw, (max-width: 1368px) 17vw, 234px" />
+        <Photo image={images.heroBottom} sizes="(max-width: 45rem) 34vw, (max-width: 1368px) 17vw, 234px" />
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .hero { padding-block: clamp(2.5rem, 6vw, 5rem) var(--section); }
-  h1 span { display: block; }
-  .intro { display: grid; gap: 2rem; margin-top: clamp(1.5rem, 3vw, 2rem); }
-  .trust { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; margin-top: 1.5rem; color: var(--muted); }
-  .visual { display: grid; grid-template-columns: 820fr 396fr; gap: clamp(0.75rem, 2vw, 1.5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
-  .pair { display: grid; gap: inherit; }
-
-  /* The two small photos share the height of the large one, so all edges line up. */
-  @media (min-width: 45.01rem) { .pair :global(.photo) { aspect-ratio: auto; } }
+  .hero { padding-block: clamp(3rem, 5.25vw, 4.75rem); }
+  .split { grid-template-columns: 0.94fr 1.06fr; gap: clamp(2rem, 4vw, 3.5rem); }
+  h1 span { display: block; color: var(--green); }
+  .lead { margin-top: 1.5rem; max-width: 30rem; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 2rem; }
+  .pricing { padding-block: 0.75rem; font-size: 1rem; font-weight: 600; }
+  .trial { margin-top: 0.875rem; }
+  .visual, .pair { display: grid; gap: clamp(0.5rem, 1.1vw, 1rem); }
+  .visual { grid-template-columns: 1.6fr 1fr; }
+  .pair { grid-template-rows: 1fr 1fr; }
+  .pair :global(.photo) { aspect-ratio: auto; }
+  @media (min-width: 45.01rem) and (max-width: 55rem) {
+    .split { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .visual { grid-template-columns: 1.45fr 1fr; }
+    .visual > :global(.photo) { aspect-ratio: 3 / 5; }
+    .actions { gap: 1.125rem; }
+    .button { padding-inline: 1.125rem; }
+  }
   @media (max-width: 45rem) {
-    .visual { grid-template-columns: 1fr; }
-    .pair { grid-template-columns: 1fr 1fr; }
+    .hero { padding-block: 2.5rem; }
+    .split { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    h1 { font-size: clamp(2.625rem, 12.5vw, 4rem); }
+    .lead { margin-top: 1.125rem; }
+    .actions { margin-top: 1.5rem; gap: 0.25rem 1.25rem; }
+    .button { padding-inline: 1.125rem; }
+    .trial { margin-top: 0.75rem; }
+    .visual { --radius: 10px; }
+  }
+  @media (max-width: 22rem) {
+    .actions { gap: 0.75rem; }
+    .button { padding-inline: 0.875rem; font-size: 1rem; }
+    .trial { font-size: 0.875rem; }
   }
 </style>

@@ -25,25 +25,26 @@ export const images = {
   heroMain: entry({
     file: bottleMarble,
     alt: "White dropper bottle with a gold collar on a marble slab in soft daylight",
-    ratio: "1640 / 1080",
+    ratio: "4 / 5",
+    focus: "19% 50%",
   }),
   heroTop: entry({
     file: serumPlinth,
     alt: "Amber glass dropper bottle on a turned wooden stand, with palm leaf shadows behind it",
-    ratio: "3 / 2",
-    focus: "50% 51%",
+    ratio: "1 / 1",
+    focus: "50% 50%",
   }),
   heroBottom: entry({
     file: creamJar,
     alt: "Open glass jar of pale scrub on warm stone, with its lid beside it",
-    ratio: "3 / 2",
+    ratio: "1 / 1",
     focus: "50% 48%",
   }),
   catalog: entry({
     file: serumBotanical,
     alt: "Clear dropper bottle of golden oil on a round wooden board, with eucalyptus and white linen",
-    ratio: "56 / 66",
-    focus: "50% 70%",
+    ratio: "1 / 1",
+    focus: "50% 66%",
   }),
   photoTools: entry({
     file: botanicalFlatlay,

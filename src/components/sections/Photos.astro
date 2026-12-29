@@ -5,48 +5,49 @@ import { comparePair, images } from "../../data/images";
 import { costs, credits, hdNote } from "../../data/pricing";
 
 const tools = [
-  { name: "Remove background", cost: credits(costs.removeBackground), about: "Make it transparent, white or colored." },
-  { name: "New background", cost: credits(costs.newBackground), about: "Describe a scene and place your product in it." },
+  { name: "Remove background", cost: credits(costs.removeBackground), about: "Choose a transparent, white or colored background." },
+  { name: "New background", cost: credits(costs.newBackground), about: "Describe the setting you want for your product." },
   { name: "Lifestyle shot with a model", cost: credits(costs.lifestyleShot), about: "Use one model photo and up to 3 product photos." },
-  { name: "Enhance photo", cost: credits(costs.enhancePhoto), about: "Improve a product photo you already have." },
-  { name: "Batch edit photos", cost: `${credits(costs.batchEdit)} per photo`, about: "Enhance, remove background or remove watermark on many photos." },
-  { name: "Logo maker", cost: credits(costs.logoMaker), about: "Make a logo for your store." },
-  { name: "Remove watermark", cost: credits(costs.removeWatermark), about: "Only for photos you have the right to edit." },
+  { name: "Enhance photo", cost: credits(costs.enhancePhoto), about: "Improve the quality of an existing photo." },
+  { name: "Batch edit photos", cost: `${credits(costs.batchEdit)} per photo`, about: "Enhance several photos or remove backgrounds or watermarks in one go." },
+  { name: "Logo maker", cost: credits(costs.logoMaker), about: "Create a logo for your store." },
+  { name: "Remove watermark", cost: credits(costs.removeWatermark), about: "Only use photos you have the right to edit." },
 ];
 
-const sizes = "(max-width: 1320px) 94vw, 1240px";
+const sizes = "(max-width: 45rem) 90vw, (max-width: 1368px) 42vw, 576px";
 ---
 
-<section class="section" aria-labelledby="photos-title">
-  <div class="container">
-    <div class="head" data-reveal>
-      <h2 id="photos-title">Edit the product photos you already have.</h2>
-      <p class="lead">{comparePair ? "Drag the line to compare a photo before and after editing." : "Change the background, improve the photo or add a model."}</p>
+<section class="section" id="photos" aria-labelledby="photos-title">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Photo tools</p>
+      <h2 id="photos-title">Give your products a clean background.</h2>
+      <p class="lead">{comparePair ? "Drag the line to compare the photo before and after editing." : "Start with photos you already have. Change the setting or make the same edit across several photos."}</p>
+      <div class="visual">
+        {comparePair ? <CompareSlider {...comparePair} sizes={sizes} /> : <Photo image={images.photoTools} sizes={sizes} />}
+      </div>
     </div>
-    <div data-reveal>
-      {comparePair ? <CompareSlider {...comparePair} sizes={sizes} /> : <Photo image={images.photoTools} sizes={sizes} />}
+    <div>
+      <ul class="tool-list">
+        {tools.map(({ name, cost, about }) => (
+          <li>
+            <h3>{name}</h3><span class="cost">{cost}</span>
+            <p class="muted">{about}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="note small muted">{hdNote}</p>
     </div>
-    <ul data-reveal>
-      {tools.map(({ name, cost, about }) => (
-        <li>
-          <div class="row"><h3>{name}</h3><span class="muted small">{cost}</span></div>
-          <p class="muted">{about}</p>
-        </li>
-      ))}
-      <li class="note"><p>{hdNote} You see the cost before every job.</p></li>
-    </ul>
   </div>
 </section>
 
 <style>
-  .section { padding-top: 0; }
-  .head { margin-bottom: clamp(2rem, 4vw, 3rem); }
-  h2 { max-width: 13em; }
-  .lead { margin-top: 1.25rem; }
-  ul { display: grid; grid-template-columns: 7fr 5fr; column-gap: clamp(2rem, 7vw, 6rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
-  li { padding-block: 1.5rem; border-top: 1px solid var(--line); transition: border-color 180ms ease-out; }
-  li:not(.note):hover { border-color: var(--text); }
-  .row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
-  .row + p { margin-top: 0.25rem; }
-  @media (max-width: 55rem) { ul { grid-template-columns: 1fr; } }
+  .visual { margin-top: 2rem; }
+  h3 { font-size: var(--body); letter-spacing: -0.01em; }
+  li p { margin-top: 0.25rem; font-size: 1rem; grid-column: 1 / -1; }
+  .note { margin-top: 1rem; }
+  @media (max-width: 45rem) {
+    .split { gap: 1.5rem; }
+    .visual { margin-top: 1.5rem; }
+  }
 </style>

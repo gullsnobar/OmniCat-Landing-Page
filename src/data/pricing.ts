@@ -30,7 +30,6 @@ export interface Plan {
   credits: number;
   creditsNote: string;
   bulk: string;
-  action: string;
   recommended?: boolean;
 }
 
@@ -41,32 +40,29 @@ export const plans: Plan[] = [
     name: "Free week",
     price: "$0",
     credits: freeWeek.credits,
-    creditsNote: `once, for the first ${freeWeek.days} days`,
-    bulk: "No Bulk optimize",
-    action: "Start your free week",
+    creditsNote: `for ${freeWeek.days} days`,
+    bulk: "Bulk optimize is not included.",
   },
   {
     name: "Pro",
     price: "$19 a month",
     credits: 10000,
-    creditsNote: "every billing cycle",
-    bulk: `Bulk optimize up to ${number(bulkLimits.pro)} products a run`,
-    action: "Choose Pro",
+    creditsNote: "per billing cycle",
+    bulk: `Bulk optimize up to ${number(bulkLimits.pro)} products per run.`,
     recommended: true,
   },
   {
     name: "Business",
     price: "$49 a month",
     credits: 30000,
-    creditsNote: "every billing cycle",
-    bulk: `Bulk optimize up to ${number(bulkLimits.business)} products a run`,
-    action: "Choose Business",
+    creditsNote: "per billing cycle",
+    bulk: `Bulk optimize up to ${number(bulkLimits.business)} products per run.`,
   },
 ];
 
 // Worked out from the tool costs, so the examples always match them.
 export const planExample = (amount: number) =>
-  `About ${number(Math.floor(amount / costs.enhancePhoto))} photo edits or ${number(Math.floor(amount / costs.description))} descriptions`;
+  `Enough for ${number(Math.floor(amount / costs.description))} descriptions or ${number(Math.floor(amount / costs.enhancePhoto))} standard photo enhancements.`;
 
 export const packs = [
   { name: "Starter pack", credits: 2500, price: "$5" },
@@ -91,13 +87,4 @@ export const costTable: { tool: string; unit?: string; cost: number }[] = [
   { tool: "New background", cost: costs.newBackground },
   { tool: "Lifestyle shot with a model", cost: costs.lifestyleShot },
 ];
-export const hdNote = `HD photos cost ${hdMultiplier} times the photo price.`;
-
-export const finePrint = [
-  "Prices are in US dollars and appear on your Shopify bill.",
-  "Plans and packs need a connected Shopify store.",
-  "Cancel any time. Your plan and credits stay until the end of the billing cycle, with no refunds.",
-  "Unused plan credits do not carry over.",
-  "One free week per store or account. Unused free credits end with the week.",
-  "Website sign-ups must confirm their email to get free credits.",
-];
+export const hdNote = `HD photos use ${hdMultiplier} times the credits shown.`;
